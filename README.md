@@ -22,7 +22,7 @@ Fundamentos (dataset, instância, atributos, alvo, supervisionada, não supervis
 
 ## Como ativar a IA para todo mundo (grátis)
 
-O site fala com o Gemini por um intermediário gratuito na Cloudflare, que guarda a chave escondida. Sem ele, cada pessoa pode colar a própria chave gratuita no painel da IA.
+O site fala com o Gemini por um intermediário gratuito na Cloudflare, que guarda a chave escondida e, se o modelo principal estiver sobrecarregado, tenta sozinho um modelo mais leve. Para testar, abra `https://SEU-WORKER.workers.dev/diag`. Sem ele, cada pessoa pode colar a própria chave gratuita no painel da IA.
 
 1. **Chave do Gemini:** em [aistudio.google.com/apikey](https://aistudio.google.com/apikey), clique em *Create API key* e copie a chave. Não ative cobrança: assim o uso fica sempre no plano gratuito.
 2. **Worker na Cloudflare:** crie uma conta grátis em [dash.cloudflare.com](https://dash.cloudflare.com), vá em *Workers & Pages* → *Create* → *Start with Hello World* → *Deploy* e depois *Edit code*. Apague o código de exemplo, cole o conteúdo de [`worker/gemini-proxy.js`](worker/gemini-proxy.js) e clique em *Deploy*.

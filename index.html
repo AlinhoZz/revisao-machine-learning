@@ -2836,6 +2836,8 @@ aiDbg={status:r.status,bytes:0,head:''};if(!r.ok){let msg='';try{msg=(await r.js
 if(AI_PROXY&&r.status===403)throw new Error(msg||'O servidor da IA não autorizou este site.');
 if(r.status===400&&/key/i.test(msg)||r.status===401||r.status===403)throw new Error(AI_PROXY?'A chave do Gemini guardada no servidor não foi aceita. Avise quem mantém o site.':'A chave do Gemini não foi aceita. Confira e cole de novo em “Trocar chave”.');
 if(r.status===429)throw new Error(msg&&/Muitas/.test(msg)?msg:'O limite gratuito do Gemini foi atingido. Espere um minuto e tente de novo.');
+if(r.status===503)throw new Error('O Gemini está sobrecarregado agora (muita gente usando o plano gratuito). Tente de novo em alguns segundos.');
+if(r.status===504)throw new Error('O Gemini não respondeu a tempo. Tente de novo em alguns segundos.');
 if(r.status===404)throw new Error('O modelo “'+model+'” não foi encontrado. Ajuste o nome em “Trocar chave” → Avançado.');
 throw new Error('O Gemini respondeu com erro '+r.status+(msg?': '+msg:'.'))}
 const rd=r.body.getReader(),dec=new TextDecoder();let buf='',all='',fin='';aiDbg={status:r.status,bytes:0,head:''};
