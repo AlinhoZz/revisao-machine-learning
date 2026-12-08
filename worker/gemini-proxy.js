@@ -44,8 +44,48 @@ function reply(status, message, headers) {
   });
 }
 
+// Diagnóstico: abra https://SEU-WORKER.workers.dev/diag no navegador.
+// Faz uma pergunta curta ao Gemini (sem streaming) e mostra o resultado.
+async function diag(env) {
+  const model = env.MODEL || DEFAULT_MODEL;
+  const out = { worker: "ok", chave_configurada: !!env.GEMINI_KEY, modelo: model };
+  if (!env.GEMINI_KEY) return out;
+  const base = "https://generativelanguage.googleapis.com/v1beta/models/";
+  const hdr = { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY };
+  try {
+    const m = await fetch(base + encodeURIComponent(model), { headers: hdr });
+    out.modelo_existe = m.ok;
+    out.modelo_info = (await m.text()).slice(0, 400);
+  } catch (e) { out.modelo_erro = String(e); }
+  for (const thinking of [true, false]) {
+    const gc = { maxOutputTokens: 200 };
+    if (thinking) gc.thinkingConfig = { thinkingLevel: env.THINKING || THINKING_LEVEL };
+    const t0 = Date.now();
+    try {
+      const r = await fetch(base + encodeURIComponent(model) + ":generateContent", {
+        method: "POST", headers: hdr,
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Responda só: ok" }] }], generationConfig: gc }),
+      });
+      out[thinking ? "teste_com_thinking" : "teste_sem_thinking"] = {
+        status: r.status, tempo_ms: Date.now() - t0, resposta: (await r.text()).slice(0, 700),
+      };
+    } catch (e) {
+      out[thinking ? "teste_com_thinking" : "teste_sem_thinking"] = { erro: String(e), tempo_ms: Date.now() - t0 };
+    }
+  }
+  return out;
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/diag") {
+      const ip0 = request.headers.get("CF-Connecting-IP") || "?";
+      if (tooMany(ip0)) return reply(429, "Espere um minuto.", {});
+      return new Response(JSON.stringify(await diag(env), null, 2), {
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
     const origin = request.headers.get("Origin") || "";
     const allowed = ALLOWED_ORIGINS.includes(origin);
     const headers = cors(allowed ? origin : ALLOWED_ORIGINS[0]);
