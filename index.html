@@ -2214,7 +2214,7 @@ r2_score(y, y_prev)      # também é o que modelo.score(X, y) retorna na regres
 <b>Conectar o Gemini (grátis)</b>
 <ol><li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e entre com sua conta Google.</li><li>Clique em <b>Create API key</b> e copie a chave.</li><li>Cole abaixo. Ela fica salva só neste navegador.</li></ol>
 <div class="row"><input type="password" id="ai-key" placeholder="Cole sua chave do Gemini" autocomplete="off" aria-label="Chave do Gemini"><button class="btn pri" type="button" id="ai-key-save">Salvar</button></div>
-<details><summary>Avançado</summary><div class="ctl"><label for="ai-model">Modelo do Gemini</label><input type="text" id="ai-model" value="gemini-3.5-flash"></div><button class="btn" type="button" id="ai-key-del">Apagar a chave salva</button></details>
+<details><summary>Avançado</summary><div class="ctl"><label for="ai-model">Modelo do Gemini</label><input type="text" id="ai-model" value="gemini-flash-latest"></div><button class="btn" type="button" id="ai-key-del">Apagar a chave salva</button></details>
 <p class="mut">No plano gratuito do Gemini, o Google pode usar as conversas para melhorar os produtos dele. Não envie dados pessoais.</p>
 </div>
 <div id="ai-log" class="ai-log" aria-live="polite"></div>
@@ -2802,7 +2802,7 @@ const AI_SEC={fund:['Fundamentos',1,6],dados:['Análise e preparação dos dados
 const AI_SUG={def:['Explique com um exemplo simples','Como isso costuma cair na prova?','Me dê um exercício com gabarito','Qual é o erro mais comum aqui?'],cell:['Explique este código linha a linha','Por que deu erro?','O que significa a saída?','Como melhorar este código?'],geral:['Faça um resumo de tudo em 10 linhas','Qual a diferença entre precisão e recall?','Quando usar MAE, MSE ou RMSE?','Monte um simulado com 3 questões']};
 let aiProv=null,aiSample=null,aiBusy=false,aiCtl=null,aiHist=[],aiCtx={key:'geral',label:'Geral (todo o conteúdo)',text:'',kind:'geral'};
 const aiKeyGet=()=>{try{return localStorage.getItem('mlrev-gkey')||''}catch(e){return''}};
-const aiModelGet=()=>{try{return localStorage.getItem('mlrev-gmodel')||'gemini-3.5-flash'}catch(e){return'gemini-3.5-flash'}};
+const aiModelGet=()=>{try{return localStorage.getItem('mlrev-gmodel')||'gemini-flash-latest'}catch(e){return'gemini-flash-latest'}};
 const inClaude=!!(window.claude&&typeof window.claude.use==='function');
 const AI_PROXY=String(window.ML_AI_PROXY||'').trim();
 function ctText(n){const b=document.getElementById('cb-'+n);if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('.ct-go').forEach(x=>x.remove());return(document.getElementById('c-'+n).querySelector('.ct-name').textContent+'\n'+c.innerText||c.textContent).trim()}
@@ -2859,7 +2859,7 @@ $('#ai-form').addEventListener('submit',e=>{e.preventDefault();aiAsk($('#ai-in')
 $('#ai-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiAsk($('#ai-in').value)}});
 $('#ai-sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aiAsk(b.textContent)});
 $('#ai-model').value=aiModelGet();
-on('ai-key-save','click',()=>{const k=$('#ai-key').value.trim(),m=$('#ai-model').value.trim()||'gemini-3.5-flash';if(!k){$('#ai-key').focus();return}try{localStorage.setItem('mlrev-gkey',k);localStorage.setItem('mlrev-gmodel',m)}catch(e){}$('#ai-key').value='';aiStatus();if(fxOn)confettiEl($('#ai-st'),60);$('#ai-in').focus()});
+on('ai-key-save','click',()=>{const k=$('#ai-key').value.trim(),m=$('#ai-model').value.trim()||'gemini-flash-latest';if(!k){$('#ai-key').focus();return}try{localStorage.setItem('mlrev-gkey',k);localStorage.setItem('mlrev-gmodel',m)}catch(e){}$('#ai-key').value='';aiStatus();if(fxOn)confettiEl($('#ai-st'),60);$('#ai-in').focus()});
 on('ai-key-del','click',()=>{try{localStorage.removeItem('mlrev-gkey')}catch(e){}aiStatus()});
 document.addEventListener('click',e=>{if(e.target.id==='ai-chg'){$('#ai-setup').hidden=false;$('#ai-key').focus()}const b=e.target.closest('[data-ai]');if(!b)return;e.preventDefault();let k=b.dataset.ai;if(k==='cell'){const cl=b.closest('.cell');k='cell:'+(cl&&cl.dataset.id)}aiOpen(k)});
 

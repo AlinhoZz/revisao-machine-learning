@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = [
 ];
 
 // Modelo usado. Se o Google mudar o nome, troque aqui ou crie a variável MODEL no painel.
-const DEFAULT_MODEL = "gemini-3.5-flash";
+const DEFAULT_MODEL = "gemini-flash-latest";
 
 // Limite por pessoa (endereço IP): perguntas por minuto. É aproximado.
 const PER_MINUTE = 12;
