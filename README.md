@@ -14,6 +14,7 @@ Site de estudo para a 2ª avaliação de Machine Learning. É um arquivo HTML s�
 - **Efeitos:** confete ao acertar questões e marcar conteúdos, animações ao rolar. Dá para desligar no botão “Efeitos”.
 - **Tutor com IA (Gemini):** botão “Perguntar à IA” em cada tema, em cada conteúdo e em cada editor de Python. A IA já recebe o material daquele tema e responde em português, com contas passo a passo e código.
 - **Rascunho:** painel para anotações e um quadro para desenhar com mouse, caneta ou dedo.
+- **Logins com progresso na nuvem:** quem entra tem tudo salvo (temas e conteúdos revisados, anotações, quadro, códigos editados, quiz, simuladores e conversas com a IA) e encontra igual em qualquer aparelho.
 - **Quiz final** com 18 questões comentadas.
 
 ## Conteúdos cobertos
@@ -22,7 +23,7 @@ Fundamentos (dataset, instância, atributos, alvo, supervisionada, não supervis
 
 ## Como ativar a IA para todo mundo (grátis)
 
-O site fala com o Gemini por um intermediário gratuito na Cloudflare, que guarda a chave escondida e, se o modelo principal estiver sobrecarregado, tenta sozinho um modelo mais leve. Para testar, abra `https://SEU-WORKER.workers.dev/diag`. Sem ele, cada pessoa pode colar a própria chave gratuita no painel da IA.
+O site fala com o Gemini por um intermediário gratuito na Cloudflare, que guarda a chave escondida. Sem ele, cada pessoa pode colar a própria chave gratuita no painel da IA.
 
 1. **Chave do Gemini:** em [aistudio.google.com/apikey](https://aistudio.google.com/apikey), clique em *Create API key* e copie a chave. Não ative cobrança: assim o uso fica sempre no plano gratuito.
 2. **Worker na Cloudflare:** crie uma conta grátis em [dash.cloudflare.com](https://dash.cloudflare.com), vá em *Workers & Pages* → *Create* → *Start with Hello World* → *Deploy* e depois *Edit code*. Apague o código de exemplo, cole o conteúdo de [`worker/gemini-proxy.js`](worker/gemini-proxy.js) e clique em *Deploy*.
@@ -30,6 +31,18 @@ O site fala com o Gemini por um intermediário gratuito na Cloudflare, que guard
 4. **Ligar o site:** copie o endereço do Worker (algo como `https://nome.seu-usuario.workers.dev`) e cole em [`config.js`](config.js), entre as aspas de `window.ML_AI_PROXY`.
 
 O Worker só aceita pedidos de `https://alinhozz.github.io` e limita as perguntas por pessoa. Para outro endereço, edite `ALLOWED_ORIGINS` no código do Worker.
+
+## Logins e progresso salvo (grátis)
+
+O mesmo Worker cuida dos logins e guarda o progresso de cada pessoa num banco D1 da Cloudflare (plano grátis).
+
+1. **Banco:** no painel da Cloudflare, vá em *Storage & databases* → *D1 SQL database* → *Create database* e dê um nome (ex.: `ml-ia-db`).
+2. **Ligar o banco ao Worker:** no Worker, aba *Bindings* → *Add binding* → *D1 database*. Em *Variable name* escreva `DB`, escolha o banco e salve. A tabela é criada sozinha no primeiro uso.
+3. **Logins:** em *Settings* → *Variables and Secrets* → *Add*, tipo **Secret**, nome `LOGINS`, valor no formato `usuario:senha,usuario2:senha2`. Usuários em minúsculas; a senha não pode ter vírgula.
+4. Cole a versão atual de [`worker/gemini-proxy.js`](worker/gemini-proxy.js) e clique em *Deploy*.
+5. Confira em `https://SEU-WORKER.workers.dev/diag`: `logins_configurados` deve ser 2 e `banco_ok`, `true`.
+
+Com `REQUIRE_LOGIN_FOR_AI = true` (padrão), só quem tem login usa a IA, o que protege a cota do Gemini. Trocar a senha de alguém em `LOGINS` desconecta essa pessoa de todos os aparelhos.
 
 ## Observações
 
