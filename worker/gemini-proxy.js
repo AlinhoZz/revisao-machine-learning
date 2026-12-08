@@ -10,6 +10,9 @@ const ALLOWED_ORIGINS = [
 // Modelo usado. Se o Google mudar o nome, troque aqui ou crie a variável MODEL no painel.
 const DEFAULT_MODEL = "gemini-flash-latest";
 
+// Quanto o modelo "pensa" antes de responder: "low" é rápido e bom para tirar dúvidas.
+const THINKING_LEVEL = "low";
+
 // Limite por pessoa (endereço IP): perguntas por minuto. É aproximado.
 const PER_MINUTE = 12;
 
@@ -63,17 +66,33 @@ export default {
     const payload = {
       systemInstruction: body.systemInstruction,
       contents: Array.isArray(body.contents) ? body.contents.slice(-20) : [],
-      generationConfig: { temperature: 0.5, maxOutputTokens: 2048 },
+      generationConfig: {
+        temperature: 0.5,
+        maxOutputTokens: 4096,
+        // Pensa pouco antes de responder: respostas bem mais rápidas.
+        thinkingConfig: { thinkingLevel: env.THINKING || THINKING_LEVEL },
+      },
     };
     const model = env.MODEL || DEFAULT_MODEL;
-    const upstream = await fetch(
+    const ask = (p) => fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(p),
       },
     );
+    let upstream = await ask(payload);
+    // Se o modelo não aceitar o nível de raciocínio, tenta de novo sem ele.
+    if (upstream.status === 400) {
+      const text = await upstream.text();
+      if (/thinking/i.test(text)) {
+        delete payload.generationConfig.thinkingConfig;
+        upstream = await ask(payload);
+      } else {
+        return new Response(text, { status: 400, headers: { ...headers, "Content-Type": "application/json" } });
+      }
+    }
 
     return new Response(upstream.body, {
       status: upstream.status,
