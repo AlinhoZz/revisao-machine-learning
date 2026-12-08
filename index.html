@@ -2143,13 +2143,13 @@ r2_score(y, y_prev)      # também é o que modelo.score(X, y) retorna na regres
 <nav aria-label="Rodapé"><a href="#revisao">Revisão interativa</a><a href="#conteudos">Conteúdos um a um</a><a href="#metricas">Métricas</a><a href="#lab">Laboratório Python</a><a href="#quiz">Quiz final</a><button type="button" class="fxb foot-fx" aria-pressed="true">⚡ Efeitos ligados</button></nav></div></footer>
 <button class="totop" type="button" id="totop" hidden>↑ Topo</button>
 
-<div class="lg-back" id="lg" hidden><div class="gate-brand"><p class="gate-kicker">Machine Learning · 2ª chamada</p><h1>Revisão de Machine Learning</h1><p>34 conteúdos, simuladores, calculadoras de métricas, Python no navegador, quiz e um tutor com IA. Tudo o que você fizer fica salvo na sua conta.</p><p class="gate-note">Área restrita. Peça seu usuário e senha a quem mantém o site.</p></div><form class="lg-box" id="lg-form" role="dialog" aria-modal="true" aria-labelledby="lg-t" novalidate>
-<h2 id="lg-t">Entrar</h2>
+<div class="lg-back" id="login" hidden><div class="gate-brand"><p class="gate-kicker">Machine Learning · 2ª chamada</p><h1>Revisão de Machine Learning</h1><p>34 conteúdos, simuladores, calculadoras de métricas, Python no navegador, quiz e um tutor com IA. Tudo o que você fizer fica salvo na sua conta.</p><p class="gate-note">Área restrita. Peça seu usuário e senha a quem mantém o site.</p></div><form class="lg-box" id="login-form" role="dialog" aria-modal="true" aria-labelledby="login-t" novalidate>
+<h2 id="login-t">Entrar</h2>
 <p class="mut lg-intro">Seu progresso, anotações, códigos, quiz e conversas com a IA ficam salvos e aparecem igual em qualquer aparelho.</p>
-<div class="ctl"><label for="lg-u">Usuário</label><input id="lg-u" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
-<div class="ctl"><label for="lg-p">Senha</label><input id="lg-p" type="password" autocomplete="current-password"></div>
-<p class="lg-err" id="lg-err" aria-live="polite"></p>
-<div class="row"><button class="btn pri" type="submit" id="lg-go">Entrar</button><button class="btn" type="button" id="lg-x">Cancelar</button></div>
+<div class="ctl"><label for="login-u">Usuário</label><input id="login-u" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+<div class="ctl"><label for="login-p">Senha</label><input id="login-p" type="password" autocomplete="current-password"></div>
+<p class="lg-err" id="login-err" aria-live="polite"></p>
+<div class="row"><button class="btn pri" type="submit" id="login-go">Entrar</button><button class="btn" type="button" id="login-x">Cancelar</button></div>
 </form></div>
 <style>
 .acct-row{position:relative;z-index:2;display:flex;justify-content:flex-end;max-width:1240px;margin:0 auto 14px}
@@ -2161,15 +2161,15 @@ r2_score(y, y_prev)      # também é o que modelo.score(X, y) retorna na regres
 .lg-box{width:min(420px,100%);background:var(--card);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}.lg-box h2{font-size:26px}.lg-box .mut{font-size:14px}
 .lg-err{color:var(--bad);min-height:1.4em;margin:4px 0 8px;font-size:14px}
 .gate-brand{display:none}
-html.gate body>*:not(#lg){display:none!important}
-html.gate #lg{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,440px);gap:clamp(24px,5vw,72px);align-items:center;align-content:center;background:#141517;backdrop-filter:none;padding:clamp(20px,5vw,72px);overflow:auto}
-html.gate #lg .heroart{position:fixed;opacity:.5}
+html.gate body>*:not(#login){display:none!important}
+html.gate #login{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,440px);gap:clamp(24px,5vw,72px);align-items:center;align-content:center;background:#141517;backdrop-filter:none;padding:clamp(20px,5vw,72px);overflow:auto}
+html.gate #login .heroart{position:fixed;opacity:.5}
 html.gate .gate-brand{display:block;position:relative;z-index:1;color:#eceef0;max-width:620px}
 .gate-brand h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.03em;margin:0 0 16px}.gate-brand p{color:#b9bec5;font-size:18px;max-width:52ch}
 .gate-kicker{color:#ff4f00!important;font-weight:700;font-size:15px!important;margin:0 0 10px}.gate-note{font-size:15px!important;color:#8e949c!important;margin-top:22px}
 html.gate .lg-box{position:relative;z-index:1;width:100%;padding:clamp(22px,3vw,32px);border-radius:22px}
-html.gate #lg-x{display:none}
-@media(max-width:820px){html.gate #lg{grid-template-columns:minmax(0,1fr);align-content:start}.gate-brand p{font-size:16px}.gate-brand .gate-note{margin-top:10px}}
+html.gate #login-x{display:none}
+@media(max-width:820px){html.gate #login{grid-template-columns:minmax(0,1fr);align-content:start}.gate-brand p{font-size:16px}.gate-brand .gate-note{margin-top:10px}}
 </style>
 <style>
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;min-height:52px;padding:0 20px;border-radius:99px;border:0;background:#ff4f00;color:#111;font:inherit;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.28);cursor:pointer}
@@ -2860,12 +2860,12 @@ addEventListener('pagehide',()=>{if(dirty&&auth)push(true)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty&&auth)push(true)});
 /* tela de login */
 const gated=()=>document.documentElement.classList.contains('gate');
-function loginOpen(msg){if(!canLogin)return;$('#lg').hidden=false;$('#lg-err').textContent=msg||'';setTimeout(()=>$('#lg-u').focus(),30)}
-function loginClose(force){if(gated()&&!force)return;$('#lg').hidden=true;$('#lg-p').value=''}
-on('acct-in','click',()=>loginOpen());on('lg-x','click',loginClose);
-$('#lg').addEventListener('click',e=>{if(e.target.id==='lg')loginClose()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lg').hidden)loginClose()});
-$('#lg-form').addEventListener('submit',async e=>{e.preventDefault();const go=$('#lg-go'),err=$('#lg-err');const user=$('#lg-u').value.trim(),pass=$('#lg-p').value;if(!user||!pass){err.textContent='Preencha usuário e senha.';return}
+function loginOpen(msg){if(!canLogin)return;$('#login').hidden=false;$('#login-err').textContent=msg||'';setTimeout(()=>$('#login-u').focus(),30)}
+function loginClose(force){if(gated()&&!force)return;$('#login').hidden=true;$('#login-p').value=''}
+on('acct-in','click',()=>loginOpen());on('login-x','click',loginClose);
+$('#login').addEventListener('click',e=>{if(e.target.id==='login')loginClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#login').hidden)loginClose()});
+$('#login-form').addEventListener('submit',async e=>{e.preventDefault();const go=$('#login-go'),err=$('#login-err');const user=$('#login-u').value.trim(),pass=$('#login-p').value;if(!user||!pass){err.textContent='Preencha usuário e senha.';return}
 go.disabled=true;go.textContent='Entrando…';err.textContent='';
 try{const j=await api('/auth/login',{method:'POST',body:JSON.stringify({user,pass})});auth={user:j.user,token:j.token};try{localStorage.setItem('mlrev-auth',JSON.stringify(auth))}catch(e2){}
 document.documentElement.classList.remove('gate');loginClose(true);window.scrollTo(0,0);acctPaint('loading');if(typeof aiStatus==='function')aiStatus();if(typeof fxOn!=='undefined'&&fxOn)confettiEl($('#acct'),70);await pull()}
@@ -2879,7 +2879,7 @@ Object.entries(o).forEach(([id,v])=>{const el=document.getElementById(id);if(!el
 let inpT=0;document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.wid')&&e.target.id&&!/^ex-/.test(e.target.id)&&e.target.type!=='password'){clearTimeout(inpT);inpT=setTimeout(inputsSave,600)}});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.wid')&&e.target.type==='checkbox'){clearTimeout(inpT);inpT=setTimeout(inputsSave,300)}});
 acctPaint();if(auth)pull();
-if(canLogin&&!auth){document.documentElement.classList.add('gate');const art=document.querySelector('.heroart');if(art&&!$('#lg .heroart'))$('#lg').prepend(art.cloneNode(true));loginOpen()}else document.documentElement.classList.remove('gate');
+if(canLogin&&!auth){document.documentElement.classList.add('gate');const art=document.querySelector('.heroart');if(art&&!$('#login .heroart'))$('#login').prepend(art.cloneNode(true));loginOpen()}else document.documentElement.classList.remove('gate');
 
 /* chat com IA: Claude (no claude.ai) ou Gemini (GitHub Pages e arquivo) */
 const AI_SYS=`Você é um tutor de Machine Learning que ajuda estudantes de Ciência da Computação a revisar para a 2ª avaliação.
