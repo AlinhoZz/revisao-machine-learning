@@ -7,15 +7,17 @@ const ALLOWED_ORIGINS = [
   "https://alinhozz.github.io",
 ];
 
-// Modelos, em ordem. Se o primeiro estiver sobrecarregado ou demorar, tenta o próximo.
+// Modelos, em ordem. O Flash-Lite tem bem mais cota grátis por dia; o Flash fica de reserva.
+// Se o primeiro estiver sobrecarregado, sem cota ou demorar, tenta o próximo.
 // (A variável MODEL no painel, se existir, entra como primeira opção.)
-const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
+const MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"];
 
-// Quanto o modelo "pensa" antes de responder: "low" é rápido e bom para tirar dúvidas.
-const THINKING_LEVEL = "low";
+// Quanto o modelo "pensa" antes de responder: "minimal" é o mais rápido.
+// (Se um modelo não aceitar, o Worker tenta de novo sem essa opção.)
+const THINKING_LEVEL = "minimal";
 
 // Tempo máximo (ms) esperando cada modelo começar a responder.
-const TIMEOUT_MS = 15000;
+const TIMEOUT_MS = 30000;
 
 // Limite por pessoa (endereço IP): perguntas por minuto. É aproximado.
 const PER_MINUTE = 12;

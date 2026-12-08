@@ -2808,8 +2808,8 @@ const AI_PROXY=String(window.ML_AI_PROXY||'').trim();
 function ctText(n){const b=document.getElementById('cb-'+n);if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('.ct-go').forEach(x=>x.remove());return(document.getElementById('c-'+n).querySelector('.ct-name').textContent+'\n'+c.innerText||c.textContent).trim()}
 function ctTitle(n){const a=document.getElementById('c-'+n);return a?a.querySelector('.ct-name').textContent:''}
 function aiMakeCtx(key){if(key==='geral'){const t=[...Array(34)].map((_,i)=>(i+1)+'. '+ctTitle(i+1)).join('\n');return{key,label:'Geral (todo o conteúdo)',text:'Lista dos 34 conteúdos da prova:\n'+t,kind:'geral'}}
-let m;if((m=key.match(/^sec:(\w+)$/))&&AI_SEC[m[1]]){const[l,a,b]=AI_SEC[m[1]];let t='';for(let i=a;i<=b;i++)t+=ctText(i)+'\n\n';return{key,label:l,text:t.slice(0,9000),kind:'def'}}
-if((m=key.match(/^c:(\d+)$/)))return{key,label:m[1]+' · '+ctTitle(+m[1]),text:ctText(+m[1]).slice(0,9000),kind:'def'};
+let m;if((m=key.match(/^sec:(\w+)$/))&&AI_SEC[m[1]]){const[l,a,b]=AI_SEC[m[1]];let t='';for(let i=a;i<=b;i++)t+=ctText(i)+'\n\n';return{key,label:l,text:t.slice(0,6000),kind:'def'}}
+if((m=key.match(/^c:(\d+)$/)))return{key,label:m[1]+' · '+ctTitle(+m[1]),text:ctText(+m[1]).slice(0,6000),kind:'def'};
 if((m=key.match(/^cell:(\w+)$/))){const c=cells.find(x=>x.id===m[1]);const out=c&&!c.out.hidden?c.out.innerText.slice(0,3000):'(a célula ainda não foi executada)';return{key,label:'Código da célula “'+m[1]+'”',text:'Código Python da célula (o aluno pode ter editado):\n```python\n'+(c?c.ta.value:'')+'\n```\n\nÚltima saída da célula:\n```\n'+out+'\n```\n\nObservação: o site cria um arquivo alunos.csv fictício com as colunas horas_estudo, faltas, idade, turma, nota_av1, nota_final e aprovado.',kind:'cell'}}
 return aiMakeCtx('geral')}
 function aiFillTopics(){const s=$('#ai-topic');let h='<option value="geral">Geral (todo o conteúdo)</option><optgroup label="Temas">'+Object.entries(AI_SEC).map(([k,[l]])=>`<option value="sec:${k}">${esc(l)}</option>`).join('')+'</optgroup><optgroup label="Conteúdos um a um">';
