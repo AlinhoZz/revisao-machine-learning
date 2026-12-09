@@ -9,7 +9,7 @@ Site de estudo para a 2ª avaliação de Machine Learning. É um arquivo HTML s�
 - **Revisão interativa:** cada tema com explicação curta, fórmula e um simulador para mexer: média × mediana, `train_test_split` com `stratify`, sobreajuste × subajuste, reta de mínimos quadrados, sigmoide com limiar, KNN, Gini e entropia, K-means com silhueta.
 - **Calculadoras com a conta substituída:** matriz de confusão (acurácia, precisão, recall e F1), MAE, MSE, RMSE e R², e um gerador de exercícios com correção.
 - **Conteúdos um a um:** os 34 tópicos da ementa, com busca e caixas para riscar o que já revisou.
-- **AV1 · 1ª avaliação:** as 6 partes da revisão da primeira avaliação (dataset, paradigmas, não supervisionado, treino/teste e vazamento, NumPy e EDA) e uma lista de 20 questões com correção, filtros e progresso salvo.
+- **AV1 · 1ª avaliação:** as 6 partes da revisão da primeira avaliação (dataset, paradigmas, não supervisionado, treino/teste e vazamento, NumPy e EDA) e uma lista de 20 questões com correção, filtros e progresso salvo. Inclui a lista em PDF como quadro para riscar (caneta, marca-texto, borracha e zoom), com os riscos salvos na conta.
 - **Python no navegador:** 26 células editáveis com NumPy, Pandas, scikit-learn e Matplotlib (via [Pyodide](https://pyodide.org)), um laboratório com 4 exercícios e soluções, e realce de sintaxe no tema Dracula.
 - **Editor turbinado:** autocompletar (NumPy, Pandas, Matplotlib, scikit-learn, variáveis do código) com explicação curta de cada função, parênteses e aspas que fecham sozinhos, e faíscas com contador de combo ao digitar.
 - **Efeitos:** confete ao acertar questões e marcar conteúdos, animações ao rolar. Dá para desligar no botão “Efeitos”.

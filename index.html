@@ -2147,13 +2147,29 @@ r2_score(y, y_prev)      # também é o que modelo.score(X, y) retorna na regres
 .a1q>li>p.qt{font-weight:600;margin:0 0 10px}.a1q>li>p.qt::before{content:counter(q) ". ";color:var(--acc)}
 .a1q>li[hidden]{display:none}
 .a1-flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+#qd{margin-top:44px}
+#qd .qd-bar{position:sticky;top:0;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:12px 0}
+#qd .qd-g{display:flex;gap:4px;align-items:center}
+#qd .qd-bar button{min-height:40px;min-width:40px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#qd .qd-bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#qd .qd-sw{width:30px;min-width:30px!important;height:30px;min-height:30px!important;padding:0!important;border-radius:50%!important;border:2px solid var(--line)!important}
+#qd .qd-sw[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+#qd .qd-st{font-size:13px;color:var(--mute)}
+#qd-wrap{overflow-x:auto}
+#qd-pages{display:grid;gap:16px;width:100%;margin:0 auto}
+.qd-pg{position:relative;background:#fff;aspect-ratio:1242/1756;box-shadow:0 1px 3px rgba(0,0,0,.2);border-radius:4px;overflow:hidden}
+.qd-pg img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.qd-pg canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#qd[data-tool=hand] .qd-pg canvas{touch-action:pan-x pan-y pinch-zoom;cursor:grab}
+#qd[data-tool=erase] .qd-pg canvas{cursor:cell}
+@media(max-width:640px){#qd .lbl{display:none}#qd .qd-st{width:100%;text-align:center}}
 </style>
 
 <div id="tab-av1" hidden>
 <section class="band" id="av1"><div class="wrap">
 <div class="sh"><h2>AV1 · Revisão da primeira avaliação</h2><div class="sh-r"><button type="button" class="ai-btn" data-ai="av1:geral">✦ Perguntar à IA sobre a AV1</button></div></div>
 <p>As 6 partes do roteiro de revisão do professor, na mesma ordem e com os mesmos exemplos dos slides. No final há uma lista com 20 questões no estilo da prova, com correção e explicação.</p>
-<ol class="a1-road"><li data-n="1"><a href="#a1-1"><b>1</b>Dataset</a></li><li data-n="2"><a href="#a1-2"><b>2</b>Paradigmas de aprendizado</a></li><li data-n="3"><a href="#a1-3"><b>3</b>Aprendizado não supervisionado</a></li><li data-n="4"><a href="#a1-4"><b>4</b>Treino e teste e vazamento</a></li><li data-n="5"><a href="#a1-5"><b>5</b>NumPy</a></li><li data-n="6"><a href="#a1-6"><b>6</b>Análise exploratória (EDA)</a></li><li class="lst"><a href="#a1-lista">20 questões →</a></li></ol>
+<ol class="a1-road"><li data-n="1"><a href="#a1-1"><b>1</b>Dataset</a></li><li data-n="2"><a href="#a1-2"><b>2</b>Paradigmas de aprendizado</a></li><li data-n="3"><a href="#a1-3"><b>3</b>Aprendizado não supervisionado</a></li><li data-n="4"><a href="#a1-4"><b>4</b>Treino e teste e vazamento</a></li><li data-n="5"><a href="#a1-5"><b>5</b>NumPy</a></li><li data-n="6"><a href="#a1-6"><b>6</b>Análise exploratória (EDA)</a></li><li class="lst"><a href="#a1-lista">20 questões →</a></li><li class="lst"><a href="#qd">Lista para riscar →</a></li></ol>
 <div class="meter" aria-live="polite"><p style="margin:0 0 8px"><b id="a1-n">0</b> de 6 partes revisadas · <b id="a1-qs">0</b> de 20 questões certas</p><div class="tr"><i id="a1-bar"></i></div></div>
 <div class="row"><button class="btn" type="button" id="a1-open">Abrir todas as partes</button><button class="btn" type="button" id="a1-close">Fechar todas</button></div>
 <article class="ct a1" id="a1-1" data-n="1"><div class="ct-h"><input type="checkbox" class="ctk a1k" aria-label="Marcar a parte 1 da AV1 como revisada"><button type="button" class="ct-t" aria-expanded="false" aria-controls="a1b-1"><span class="ct-num">1</span><span class="ct-name">Dataset: instância, atributo, rótulo e valor</span></button></div><div class="ct-b" id="a1b-1" hidden><p><strong>Situação:</strong> um banco quer saber se um cliente novo vai atrasar o pagamento. Para aprender com o passado, junta o histórico dos clientes antigos numa tabela.</p>
@@ -2453,6 +2469,7 @@ b = np.array([4, 5, 6])
 <p><strong>A escala importa.</strong> A idade varia em dezenas; a renda, em milhares. Em métodos que comparam casos pela distância (como o KNN), uma diferença de 4.000 reais esmaga uma diferença de 10 anos. Quem tem a maior escala decide tudo, e não quem é mais relevante. Por isso se padroniza antes.</p>
 <div class="prova"><p><strong>Na prova:</strong> antes de apagar ausentes ou outliers, pergunte <strong>quanto</strong>, <strong>por quê</strong> e se é <strong>informação ou erro</strong>. Com extremos, use a mediana. Correlação não prova causa. Escalas diferentes distorcem métodos de distância.</p></div><p class="mut" style="margin:16px 0 4px">Ver também no site:</p><p class="ct-go" style="margin-top:0"><a href="#dados">Dados e EDA →</a><a href="#c-7">Item 7 · EDA →</a><a href="#c-10">Item 10 · Ausentes →</a><a href="#c-11">Item 11 · Outliers →</a><a href="#c-12">Item 12 · Correlação →</a><a href="#c-13">Item 13 · Padronização →</a><button type="button" class="ai-btn" data-ai="av1:6">✦ Perguntar à IA sobre esta parte</button></p></div></article>
 <div id="a1-lista"><div class="sh"><h2>Lista de estudos · 20 questões da AV1</h2></div><p>Responda sem olhar o resumo. Cada resposta mostra a explicação, e a etiqueta acima da questão leva à parte que ela cobra. Suas respostas ficam salvas.</p><div class="row" style="align-items:center"><p class="big" id="a1-s" aria-live="polite" style="margin:0 12px 0 0">0 / 20</p><button class="btn" type="button" id="a1-r">Recomeçar lista</button></div><div class="a1-flt" role="group" aria-label="Filtrar questões"><button class="btn" type="button" data-f="all" aria-pressed="true">Todas</button><button class="btn" type="button" data-f="todo" aria-pressed="false">Não respondidas</button><button class="btn" type="button" data-f="bad" aria-pressed="false">Só as que errei</button></div><p id="a1-empty" class="mut" hidden>Nenhuma questão neste filtro.</p><ol class="qz a1q" id="a1q"></ol></div>
+<div id="qd" data-tool="pen"><div class="sh"><h2>Lista em PDF para riscar</h2></div><p>As mesmas páginas do PDF da lista da AV1, com uma camada por cima: risque alternativas, circule a resposta, grife e escreva nas margens. Os riscos ficam salvos e, com login, vão para a sua conta. As duas últimas páginas são o gabarito.</p><div class="row" style="align-items:center"><button class="btn pri" type="button" id="qd-open" aria-expanded="false" aria-controls="qd-body">Abrir a lista para riscar</button><span class="mut" id="qd-n"></span></div><div id="qd-body" hidden><div class="qd-bar" role="toolbar" aria-label="Ferramentas do quadro"><div class="qd-g"><button type="button" data-qt="hand" aria-pressed="false" aria-label="Mão: rolar a página" title="Mão: rolar a página">✋<span class="lbl"> Mão</span></button><button type="button" data-qt="pen" aria-pressed="true" aria-label="Caneta" title="Caneta">✏️<span class="lbl"> Caneta</span></button><button type="button" data-qt="hl" aria-pressed="false" aria-label="Marca-texto" title="Marca-texto">🖍<span class="lbl"> Marca-texto</span></button><button type="button" data-qt="erase" aria-pressed="false" aria-label="Borracha" title="Borracha: apaga o traço tocado">🧽<span class="lbl"> Borracha</span></button></div><div class="qd-g"><button type="button" class="qd-sw" data-qc="#111111" style="background:#111111" aria-label="Preto" aria-pressed="false"></button><button type="button" class="qd-sw" data-qc="#d10000" style="background:#d10000" aria-label="Vermelho" aria-pressed="true"></button><button type="button" class="qd-sw" data-qc="#1450d2" style="background:#1450d2" aria-label="Azul" aria-pressed="false"></button><button type="button" class="qd-sw" data-qc="#0a8a3a" style="background:#0a8a3a" aria-label="Verde" aria-pressed="false"></button></div><div class="qd-g"><button type="button" data-qs="1" aria-pressed="false">Fina</button><button type="button" data-qs="2" aria-pressed="true">Média</button><button type="button" data-qs="4" aria-pressed="false">Grossa</button></div><div class="qd-g"><button type="button" id="qd-undo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)">↶<span class="lbl"> Desfazer</span></button><button type="button" id="qd-redo" aria-label="Refazer" title="Refazer (Ctrl+Y)">↷<span class="lbl"> Refazer</span></button><button type="button" id="qd-clear" aria-label="Limpar tudo" title="Apagar todos os riscos">🗑<span class="lbl"> Limpar tudo</span></button></div><div class="qd-g"><button type="button" id="qd-zo" aria-label="Diminuir zoom">−</button><b id="qd-zv" style="font-size:13px;min-width:3.2em;text-align:center">100%</b><button type="button" id="qd-zi" aria-label="Aumentar zoom">+</button></div><span class="qd-st" id="qd-st" aria-live="polite">Os riscos são salvos automaticamente</span></div><div id="qd-wrap"><div id="qd-pages"></div></div></div></div>
 <p class="mut" style="margin-top:28px">Resumo feito a partir dos slides de revisão da 1ª avaliação. As questões foram escritas no mesmo estilo, mas não são as do professor.</p>
 </div></section>
 </div>
@@ -3123,7 +3140,61 @@ $$('.a1-flt [data-f]').forEach(b=>b.addEventListener('click',()=>{a1F=b.dataset.
 on('a1-r','click',()=>{a1Ans={};try{localStorage.removeItem('mlrev-av1q')}catch(e){}a1F='all';a1Render()});
 on('a1-open','click',()=>A1S.forEach(a=>ctOpen(a,true)));on('a1-close','click',()=>A1S.forEach(a=>ctOpen(a,false)));
 a1Render();
-function route(){const h=decodeURIComponent(location.hash.slice(1)),ct=h==='conteudos'||/^c-\d+$/.test(h),av=h==='av1'||/^a1-/.test(h);
+/* quadro da lista da AV1: páginas do PDF com camada para riscar */
+(function(){
+const N=13,KEY='mlrev-av1-riscos',root=document.getElementById('qd');if(!root)return;
+let tool='pen',color='#d10000',size=2,built=false,data={};
+const hist=[],redoS=[],pages=[];
+function load(){try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}for(let i=1;i<=N;i++)if(!Array.isArray(data[i]))data[i]=[]}
+load();
+const st=$('#qd-st'),host=$('#qd-pages');
+function count(){return Object.values(data).reduce((a,b)=>a+b.length,0)}
+function info(){$('#qd-n').textContent=count()?count()+' riscos salvos':'Nenhum risco ainda'}
+info();
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(data));st.textContent='Riscos salvos'+(typeof auth!=='undefined'&&auth?' na sua conta':' neste navegador')}catch(e){st.textContent='Não deu para salvar os riscos'}info()},350)}
+function draw(p){const{ctx,c}=p;ctx.clearRect(0,0,c.width,c.height);for(const s of data[p.i])stroke(ctx,s,c.width,c.height)}
+function stroke(ctx,s,W,H){ctx.save();if(s.t==='hl'){ctx.globalAlpha=.35;ctx.globalCompositeOperation='multiply'}
+ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineCap=s.t==='hl'?'butt':'round';ctx.lineJoin='round';ctx.lineWidth=s.w*W;const P=s.p;ctx.beginPath();
+if(P.length===1){ctx.arc(P[0][0]*W,P[0][1]*H,s.w*W/2,0,7);ctx.fill()}else{ctx.moveTo(P[0][0]*W,P[0][1]*H);for(let k=1;k<P.length-1;k++){const mx=(P[k][0]+P[k+1][0])/2,my=(P[k][1]+P[k+1][1])/2;ctx.quadraticCurveTo(P[k][0]*W,P[k][1]*H,mx*W,my*H)}const l=P[P.length-1];ctx.lineTo(l[0]*W,l[1]*H);ctx.stroke()}ctx.restore()}
+function fit(p){const r=p.d.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(window.devicePixelRatio||1,2);p.c.width=Math.round(r.width*dpr);p.c.height=Math.round(r.height*dpr);draw(p)}
+const R4=v=>Math.round(v*1e4)/1e4;
+function pos(p,e){const r=p.c.getBoundingClientRect();return[R4((e.clientX-r.left)/r.width),R4((e.clientY-r.top)/r.height)]}
+function hit(p,pt){const W=p.c.width,H=p.c.height,a=data[p.i],dpr=window.devicePixelRatio||1;for(let k=a.length-1;k>=0;k--){const s=a[k],tol=Math.max(s.w*W/2,8*dpr);for(const q of s.p)if(Math.hypot((q[0]-pt[0])*W,(q[1]-pt[1])*H)<=tol)return k}return-1}
+function eraseAt(p,pt){const k=hit(p,pt);if(k>=0){const[s]=data[p.i].splice(k,1);hist.push({type:'del',i:p.i,s,k});redoS.length=0;draw(p)}}
+let cur=null;
+function build(){if(built)return;built=true;
+for(let i=1;i<=N;i++){const d=document.createElement('div');d.className='qd-pg';const img=new Image();img.src='av1-lista/p-'+String(i).padStart(2,'0')+'.png';img.alt='Página '+i+' da lista de estudos da AV1';img.loading=i<3?'eager':'lazy';img.decoding='async';
+const c=document.createElement('canvas');d.append(img,c);host.append(d);const p={i,d,c,ctx:c.getContext('2d')};pages.push(p);
+c.addEventListener('pointerdown',e=>{if(tool==='hand'||e.button>0)return;e.preventDefault();c.setPointerCapture(e.pointerId);const pt=pos(p,e);
+if(tool==='erase'){cur={p,erase:true};eraseAt(p,pt);return}
+const s={t:tool,c:tool==='hl'?'#ffd400':color,w:tool==='hl'?0.018:[0,0.0018,0.0032,0,0.0058][size],p:[pt]};data[p.i].push(s);cur={p,s};draw(p)});
+c.addEventListener('pointermove',e=>{if(!cur||cur.p!==p)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+if(cur.erase){evs.forEach(ev=>eraseAt(p,pos(p,ev)));return}
+evs.forEach(ev=>{const pt=pos(p,ev),l=cur.s.p[cur.s.p.length-1];if(Math.hypot(pt[0]-l[0],pt[1]-l[1])>0.0012)cur.s.p.push(pt)});
+if(cur.s.t==='hl'){const P=cur.s.p;P.splice(1,P.length-1,[P[P.length-1][0],P[0][1]])}draw(p)});
+const end=()=>{if(!cur||cur.p!==p)return;if(!cur.erase){hist.push({type:'add',i:p.i,s:cur.s});redoS.length=0}cur=null;save()};
+c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+const ro=new ResizeObserver(es=>es.forEach(e=>{const p=pages.find(x=>x.d===e.target);if(p)fit(p)}));pages.forEach(p=>ro.observe(p.d))}
+function undo(){const h=hist.pop();if(!h)return;if(h.type==='add'){const a=data[h.i],k=a.lastIndexOf(h.s);if(k>=0)a.splice(k,1)}else if(h.type==='del')data[h.i].splice(h.k,0,h.s);else data=h.prev;redoS.push(h);pages.forEach(draw);save()}
+function redo(){const h=redoS.pop();if(!h)return;if(h.type==='add')data[h.i].push(h.s);else if(h.type==='del'){const a=data[h.i],k=a.indexOf(h.s);if(k>=0)a.splice(k,1)}else data=h.next;hist.push(h);pages.forEach(draw);save()}
+function setOpen(o){$('#qd-body').hidden=!o;const b=$('#qd-open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Fechar o quadro':'Abrir a lista para riscar';if(o){build();requestAnimationFrame(()=>pages.forEach(fit))}}
+on('qd-open','click',()=>setOpen($('#qd-body').hidden));
+on('qd-undo','click',undo);on('qd-redo','click',redo);
+on('qd-clear','click',()=>{if(!count())return;const prev=data,next={};for(let i=1;i<=N;i++)next[i]=[];hist.push({type:'clear',prev,next});redoS.length=0;data=next;pages.forEach(draw);save();st.textContent='Tudo apagado. Use Desfazer para voltar.'});
+const Z=[100,140,180,230];let zi=0;
+function zoom(k){const w=$('#qd-wrap'),cx=(w.scrollLeft+w.clientWidth/2)/Math.max(1,w.scrollWidth);zi=Math.min(Z.length-1,Math.max(0,k));host.style.width=Z[zi]+'%';$('#qd-zv').textContent=Z[zi]+'%';requestAnimationFrame(()=>{w.scrollLeft=cx*w.scrollWidth-w.clientWidth/2})}
+on('qd-zi','click',()=>zoom(zi+1));on('qd-zo','click',()=>zoom(zi-1));
+function press(sel,attr,val){$$(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))))}
+function setTool(t){tool=t;press('#qd [data-qt]','qt',t);root.dataset.tool=t}
+$$('#qd [data-qt]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.qt)));
+$$('#qd [data-qc]').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.qc;press('#qd [data-qc]','qc',color);if(tool!=='pen')setTool('pen')}));
+$$('#qd [data-qs]').forEach(b=>b.addEventListener('click',()=>{size=+b.dataset.qs;press('#qd [data-qs]','qs',size)}));
+document.addEventListener('keydown',e=>{if($('#qd-body').hidden||$('#tab-av1').hidden)return;if(e.target.closest('textarea,input,select,[contenteditable]'))return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo()}});
+window.addEventListener('storage',e=>{if(e.key===KEY){load();pages.forEach(draw);info()}});
+})();
+
+function route(){const h=decodeURIComponent(location.hash.slice(1)),ct=h==='conteudos'||/^c-\d+$/.test(h),av=h==='av1'||h==='qd'||/^a1-/.test(h);
 $('#tab-ct').hidden=!ct;$('#tab-av1').hidden=!av;$('#tab-rev').hidden=ct||av;$('#tb-ct').setAttribute('aria-selected',String(ct));$('#tb-av1').setAttribute('aria-selected',String(av));$('#tb-rev').setAttribute('aria-selected',String(!ct&&!av));
 const el=h?document.getElementById(h):null;if(el){if(el.classList.contains('ct')){el.hidden=false;ctOpen(el,true)}requestAnimationFrame(()=>{(h==='revisao'||h==='conteudos'||h==='av1'?document.querySelector('.tabbar'):el).scrollIntoView()})}}
 window.addEventListener('hashchange',route);route();
