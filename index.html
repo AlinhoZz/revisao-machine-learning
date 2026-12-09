@@ -57,7 +57,7 @@ pre,.scroll{overflow-x:auto}code,.f{font-family:"Geist Mono",ui-monospace,monosp
   <div>
     <h1>Machine Learning: revisão completa para a 2ª chamada</h1>
     <p class="lede">Cada tema tem a explicação curta, a fórmula e um instrumento para mexer. As calculadoras mostram a conta substituída, do jeito que você escreveria na prova. Os blocos de código são editáveis e rodam Python de verdade aqui mesmo, e o botão “IA e rascunho” abre um tutor com IA e um quadro para anotar e desenhar.</p>
-    <ul class="stats"><li><b>34</b> conteúdos</li><li><b>26</b> células Python</li><li><b>10</b> simuladores e calculadoras</li><li><b>18</b> questões no quiz</li></ul>
+    <ul class="stats"><li><b>34</b> conteúdos</li><li><b>26</b> células Python</li><li><b>10</b> simuladores e calculadoras</li><li><b>18</b> questões no quiz</li><li><b>20</b> questões da AV1</li></ul>
     <div class="meter" aria-live="polite"><p style="margin:0 0 8px"><b id="prog-n">0</b> de <span id="prog-t">11</span> seções marcadas como revisadas</p><div class="tr"><i id="prog-bar"></i></div></div>
     <p class="hint">Marque “Revisado” no topo de cada seção. Tudo fica salvo neste navegador e, se você entrar com seu login, na nuvem.</p>
   </div>
@@ -77,7 +77,7 @@ pre,.scroll{overflow-x:auto}code,.f{font-family:"Geist Mono",ui-monospace,monosp
 .tabbar a[aria-selected=true]{background:var(--ink);color:var(--bg)}.tabbar a:hover{border-color:var(--acc)}
 .pill{font-size:13px;font-weight:700;background:var(--acc);color:#111;border-radius:99px;padding:2px 9px;font-variant-numeric:tabular-nums}
 </style>
-<div class="tabbar" role="tablist" aria-label="Modo de estudo"><a role="tab" id="tb-rev" href="#revisao" aria-selected="true" aria-controls="tab-rev">Revisão interativa</a><a role="tab" id="tb-ct" href="#conteudos" aria-selected="false" aria-controls="tab-ct">Conteúdos um a um <span class="pill" id="ct-pill">0/34</span></a></div>
+<div class="tabbar" role="tablist" aria-label="Modo de estudo"><a role="tab" id="tb-rev" href="#revisao" aria-selected="true" aria-controls="tab-rev">Revisão interativa</a><a role="tab" id="tb-ct" href="#conteudos" aria-selected="false" aria-controls="tab-ct">Conteúdos um a um <span class="pill" id="ct-pill">0/34</span></a><a role="tab" id="tb-av1" href="#av1" aria-selected="false" aria-controls="tab-av1">AV1 · 1ª avaliação <span class="pill" id="a1-pill">0/20</span></a></div>
 <div id="tab-rev"><span id="revisao"></span>
 
 <style>
@@ -2134,13 +2134,337 @@ r2_score(y, y_prev)      # também é o que modelo.score(X, y) retorna na regres
 </div>
 
 <style>
+#av1 .a1-road{list-style:none;padding:0;margin:18px 0 8px;display:flex;flex-wrap:wrap;gap:8px;counter-reset:r}
+#av1 .a1-road a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+#av1 .a1-road a:hover{border-color:var(--acc)}#av1 .a1-road b{color:var(--acc);font-variant-numeric:tabular-nums}
+#av1 .a1-road li.on a{background:var(--soft)}#av1 .a1-road li.on a::after{content:"✓";color:var(--acc);font-weight:800}
+#av1 .a1-road .lst a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#av1 .ct-b h3{display:block;font-size:17px;margin:18px 0 6px}
+#av1 .prova{border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin:16px 0;max-width:75ch;background:var(--tipbg)}
+#av1 .prova p,#av1 .prova ul{margin:.2em 0}
+#a1-lista h2{margin-top:44px}
+.a1q .tag{display:inline-flex;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;margin:0 0 6px;min-height:28px;align-items:center}.a1q .tag:hover{color:var(--acc)}
+.a1q>li>p.qt{font-weight:600;margin:0 0 10px}.a1q>li>p.qt::before{content:counter(q) ". ";color:var(--acc)}
+.a1q>li[hidden]{display:none}
+.a1-flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+</style>
+
+<div id="tab-av1" hidden>
+<section class="band" id="av1"><div class="wrap">
+<div class="sh"><h2>AV1 · Revisão da primeira avaliação</h2><div class="sh-r"><button type="button" class="ai-btn" data-ai="av1:geral">✦ Perguntar à IA sobre a AV1</button></div></div>
+<p>As 6 partes do roteiro de revisão do professor, na mesma ordem e com os mesmos exemplos dos slides. No final há uma lista com 20 questões no estilo da prova, com correção e explicação.</p>
+<ol class="a1-road"><li data-n="1"><a href="#a1-1"><b>1</b>Dataset</a></li><li data-n="2"><a href="#a1-2"><b>2</b>Paradigmas de aprendizado</a></li><li data-n="3"><a href="#a1-3"><b>3</b>Aprendizado não supervisionado</a></li><li data-n="4"><a href="#a1-4"><b>4</b>Treino e teste e vazamento</a></li><li data-n="5"><a href="#a1-5"><b>5</b>NumPy</a></li><li data-n="6"><a href="#a1-6"><b>6</b>Análise exploratória (EDA)</a></li><li class="lst"><a href="#a1-lista">20 questões →</a></li></ol>
+<div class="meter" aria-live="polite"><p style="margin:0 0 8px"><b id="a1-n">0</b> de 6 partes revisadas · <b id="a1-qs">0</b> de 20 questões certas</p><div class="tr"><i id="a1-bar"></i></div></div>
+<div class="row"><button class="btn" type="button" id="a1-open">Abrir todas as partes</button><button class="btn" type="button" id="a1-close">Fechar todas</button></div>
+<article class="ct a1" id="a1-1" data-n="1"><div class="ct-h"><input type="checkbox" class="ctk a1k" aria-label="Marcar a parte 1 da AV1 como revisada"><button type="button" class="ct-t" aria-expanded="false" aria-controls="a1b-1"><span class="ct-num">1</span><span class="ct-name">Dataset: instância, atributo, rótulo e valor</span></button></div><div class="ct-b" id="a1b-1" hidden><p><strong>Situação:</strong> um banco quer saber se um cliente novo vai atrasar o pagamento. Para aprender com o passado, junta o histórico dos clientes antigos numa tabela.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Idade</th>
+<th>Renda</th>
+<th>Tempo de emprego</th>
+<th>Atrasou?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28</td>
+<td>3.200</td>
+<td>2 anos</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>45</td>
+<td>7.800</td>
+<td>11 anos</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>23</td>
+<td>1.900</td>
+<td>4 meses</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>37</td>
+<td>4.500</td>
+<td>6 anos</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>31</td>
+<td>2.700</td>
+<td>1 ano</td>
+<td>Sim</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Dataset:</strong> a tabela inteira. É a mesma ideia de uma tabela de banco de dados, com linhas e colunas.</li>
+<li><strong>Instância:</strong> uma <strong>linha</strong>, ou seja, um caso concreto. Aqui, cada linha é um cliente.</li>
+<li><strong>Atributo (feature):</strong> uma <strong>coluna</strong>, algo que foi medido sobre o caso. Aqui: idade, renda e tempo de emprego.</li>
+<li><strong>Rótulo (target):</strong> a coluna que se quer <strong>prever</strong>. Aqui: <em>Atrasou?</em></li>
+<li><strong>Valor:</strong> uma <strong>célula</strong>, o valor de um atributo numa instância (ex.: renda 3.200 do primeiro cliente).</li>
+</ul>
+<p><strong>O rótulo é uma escolha.</strong> Se a pergunta mudar para "qual é a renda deste cliente?", o rótulo passa a ser <em>Renda</em> e <em>Atrasou?</em> vira um atributo comum. O rótulo é só o atributo que você escolheu como resposta.</p>
+<p><strong>Como achar o rótulo num enunciado:</strong> o enunciado quase nunca usa a palavra "rótulo". Pergunte sempre: <strong>o que eu quero prever?</strong> Isso é o rótulo. Todo o resto que foi medido é atributo.</p>
+<p><strong>De onde vem o rótulo:</strong> do <strong>histórico</strong>, o passado registrado com a resposta. O banco sabe quem pagou e quem atrasou. A secretaria sabe quais alunos abandonaram o curso em semestres anteriores. Sem histórico com a resposta, não existe aprendizado supervisionado.</p>
+<p><strong>O que pode entrar como atributo:</strong></p>
+<ol>
+<li>Só o que a empresa <strong>realmente tem</strong> registrado. Um ótimo preditor que ninguém anota não entra na tabela.</li>
+<li>Só o que <strong>já existe no momento da previsão</strong>. A nota final só existe depois do semestre, então não serve para prever, antes da AV1, quem vai abandonar.</li>
+</ol>
+<pre><code class="language-python">X = clientes[[&quot;idade&quot;, &quot;renda&quot;, &quot;tempo_emprego&quot;]]   # X maiúsculo: os atributos
+y = clientes[&quot;atrasou&quot;]                             # y minúsculo: o rótulo
+</code></pre>
+<div class="prova"><p><strong>Na prova:</strong> linha = instância, coluna = atributo, célula = valor, coluna que se quer prever = rótulo. Desconfie de atributo que só existe <strong>depois</strong> do que se quer prever.</p></div><p class="mut" style="margin:16px 0 4px">Ver também no site:</p><p class="ct-go" style="margin-top:0"><a href="#fund">Fundamentos →</a><a href="#c-2">Item 2 · Dataset e alvo →</a><button type="button" class="ai-btn" data-ai="av1:1">✦ Perguntar à IA sobre esta parte</button></p></div></article>
+<article class="ct a1" id="a1-2" data-n="2"><div class="ct-h"><input type="checkbox" class="ctk a1k" aria-label="Marcar a parte 2 da AV1 como revisada"><button type="button" class="ct-t" aria-expanded="false" aria-controls="a1b-2"><span class="ct-num">2</span><span class="ct-name">Paradigmas de aprendizado</span></button></div><div class="ct-b" id="a1b-2" hidden><div class="scroll"><table>
+<thead>
+<tr>
+<th>Paradigma</th>
+<th>O que a base tem</th>
+<th>Objetivo</th>
+<th>Comparação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supervisionado</strong></td>
+<td>Existe a coluna de resposta: cada caso registrado traz a resposta certa</td>
+<td>Prever a resposta em casos novos</td>
+<td>Estudar com gabarito</td>
+</tr>
+<tr>
+<td><strong>Não supervisionado</strong></td>
+<td>Há base, mas <strong>ninguém anotou</strong> a resposta</td>
+<td>Descobrir uma estrutura escondida nos dados</td>
+<td>Organizar uma caixa de fotos</td>
+</tr>
+<tr>
+<td><strong>Por reforço</strong></td>
+<td><strong>Não existe base</strong></td>
+<td>Aprender agindo e recebendo recompensa ou penalidade</td>
+<td>Aprender a andar de bicicleta</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reforço em ciclo:</strong> o programa age (tenta um movimento), recebe o resultado (recompensa ou penalidade), ajusta e tenta de novo. Exemplos: um robô que aprende a andar caindo e tentando; um programa que aprende a jogar perdendo partidas até melhorar.</p>
+<p><strong>Objetivo não é rótulo.</strong> Todo problema tem um objetivo, e isso não o torna supervisionado. No supervisionado, alguém registrou para cada caso qual era a resposta certa. No reforço, ninguém diz ao robô qual movimento era o certo: ele descobre caindo. A pergunta é sempre sobre <strong>o dado</strong>, e não sobre o objetivo.</p>
+<p><strong>O paradigma depende do dado que você tem.</strong> O mesmo tipo de pergunta pode cair em paradigmas diferentes:</p>
+<ul>
+<li>Prever quais clientes vão cancelar, <strong>com</strong> o histórico de quem cancelou → supervisionado.</li>
+<li>Achar a máquina fora do padrão, <strong>sem</strong> histórico de falhas → não supervisionado.</li>
+</ul>
+<p><strong>Como decidir:</strong></p>
+<pre class="fml"><code>Existe base de dados?
+├── não → Por reforço
+└── sim → Existe a coluna de resposta?
+          ├── sim → Supervisionado
+          └── não → Não supervisionado
+</code></pre>
+<div class="prova"><p><strong>Na prova:</strong> siga a árvore de decisão acima. Palavras como "agente", "recompensa", "tentativa e erro" e "aprende jogando" indicam reforço. "Histórico com a resposta" indica supervisionado. "Sem rótulo" ou "faça algo útil com a base" indica não supervisionado.</p></div><p class="mut" style="margin:16px 0 4px">Ver também no site:</p><p class="ct-go" style="margin-top:0"><a href="#fund">Fundamentos →</a><a href="#c-3">Item 3 · Supervisionada →</a><a href="#c-5">Item 5 · Não supervisionada →</a><a href="#c-6">Item 6 · Por reforço →</a><button type="button" class="ai-btn" data-ai="av1:2">✦ Perguntar à IA sobre esta parte</button></p></div></article>
+<article class="ct a1" id="a1-3" data-n="3"><div class="ct-h"><input type="checkbox" class="ctk a1k" aria-label="Marcar a parte 3 da AV1 como revisada"><button type="button" class="ct-t" aria-expanded="false" aria-controls="a1b-3"><span class="ct-num">3</span><span class="ct-name">Aprendizado não supervisionado</span></button></div><div class="ct-b" id="a1b-3" hidden><p><strong>Situação:</strong> uma loja entrega a base dos seus 5.000 clientes (idade, gasto por mês, compras por ano) e pede "faça algo útil com isso". A base não tem nenhuma coluna de resposta.</p>
+<p><strong>As quatro famílias de tarefa:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tarefa</th>
+<th>O que faz</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agrupamento</strong></td>
+<td>Junta o que é parecido</td>
+<td>Segmentar clientes em perfis</td>
+</tr>
+<tr>
+<td><strong>Associação</strong></td>
+<td>Descobre o que vem junto</td>
+<td>Quem compra um produto também compra outro</td>
+</tr>
+<tr>
+<td><strong>Redução de dimensão</strong></td>
+<td>Descreve com menos colunas</td>
+<td>200 colunas viram 5</td>
+</tr>
+<tr>
+<td><strong>Detecção de anomalia</strong></td>
+<td>Acha o que não se parece com nada</td>
+<td>Transação suspeita, máquina com defeito</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nenhuma delas precisa de rótulo, e nenhuma tem gabarito.</p>
+<p><strong>Agrupamento × associação:</strong> o agrupamento junta <strong>linhas</strong> parecidas (clientes com o mesmo perfil). A associação acha <strong>colunas</strong> que aparecem juntas (pão e leite comprados juntos).</p>
+<p><strong>Agrupamento não é classificação:</strong></p>
+<ul>
+<li>Na classificação, as "caixinhas" já existem e têm nome. É supervisionado.</li>
+<li>No agrupamento, você descobre as caixinhas, e elas vêm <strong>sem nome</strong>: grupo 0, grupo 1, grupo 2. É não supervisionado. O algoritmo devolve números; dar nome aos grupos ("clientes premium") é trabalho humano.</li>
+</ul>
+<p><strong>Anomalia × fraude com histórico:</strong> os dois procuram transações estranhas. Se existe uma coluna dizendo quais foram fraude, é <strong>supervisionado</strong>. Se não existe, procura-se o que é diferente do resto: <strong>detecção de anomalia</strong>. O supervisionado só acha o tipo de fraude que já está no histórico.</p>
+<p><strong>Quem escolhe o número de grupos?</strong> Você. O algoritmo recebe o número e devolve exatamente essa quantidade de grupos.</p>
+<pre><code class="language-python">from sklearn.cluster import KMeans
+modelo = KMeans(n_clusters=3)   # eu escolho: 3 grupos
+</code></pre>
+<p><strong>Como avaliar sem rótulo?</strong></p>
+<ul>
+<li><strong>Não dá</strong> para usar acurácia nem matriz de confusão: não há resposta para comparar.</li>
+<li><strong>Dá, com limite:</strong> a <strong>silhueta</strong> mede quão separados os grupos ficaram, mas não diz se eles são úteis.</li>
+<li><strong>Quem decide é o uso:</strong> a mesma base admite respostas diferentes. Sem rótulo, a avaliação é julgamento, e não cálculo.</li>
+</ul>
+<p><strong>Na vida real quase nunca existe rótulo</strong>, porque rotular custa gente, tempo e dinheiro. Exemplo: 100 mil radiografias × 2 minutos cada ≈ 3.300 horas de trabalho de um radiologista. Reconhecer que um problema não tem rótulo também é competência.</p>
+<div class="prova"><p><strong>Na prova:</strong> "juntar parecidos" → agrupamento; "o que vem junto" → associação; "menos colunas" → redução de dimensão; "o que é diferente de tudo, sem histórico" → anomalia. Lembre que os grupos saem sem nome e que o número de grupos é você quem escolhe.</p></div><p class="mut" style="margin:16px 0 4px">Ver também no site:</p><p class="ct-go" style="margin-top:0"><a href="#kmeans">K-means e sem rótulo →</a><a href="#c-24">Item 24 · K-means →</a><a href="#c-25">Item 25 · Outras tarefas sem rótulo →</a><button type="button" class="ai-btn" data-ai="av1:3">✦ Perguntar à IA sobre esta parte</button></p></div></article>
+<article class="ct a1" id="a1-4" data-n="4"><div class="ct-h"><input type="checkbox" class="ctk a1k" aria-label="Marcar a parte 4 da AV1 como revisada"><button type="button" class="ct-t" aria-expanded="false" aria-controls="a1b-4"><span class="ct-num">4</span><span class="ct-name">Treino e teste e vazamento</span></button></div><div class="ct-b" id="a1b-4" hidden><p><strong>Situação:</strong> um estagiário treinou um modelo com a base de 40 alunos e mediu o acerto <strong>nessa mesma base</strong>: 100%. O modelo está pronto para uso? <strong>Não dá para saber.</strong> Esse número não mede nada sobre casos novos.</p>
+<p><strong>Treino e teste:</strong> antes de tudo, a base é dividida em duas partes.</p>
+<ul>
+<li><strong>Treino (≈ 70%):</strong> o modelo aprende aqui.</li>
+<li><strong>Teste (≈ 30%):</strong> nunca é visto no treino. Só vale enquanto o modelo nunca o viu.</li>
+</ul>
+<p><strong>O mesmo modelo, dois resultados:</strong> 100% avaliado na própria base de treino e 75% avaliado no teste. Só mudou onde ele foi avaliado. O número honesto é o do <strong>teste</strong>.</p>
+<p><strong>Overfitting (decorar não é aprender):</strong> o modelo decorou o treino e falha no teste. É como o aluno que tira 10 na lista de exercícios e 4 na prova, porque a prova mudou os números. 100% no treino não é motivo de festa: é motivo de suspeita.</p>
+<p><strong>A ordem certa:</strong></p>
+<ol>
+<li><strong>Separar</strong> treino e teste.</li>
+<li><strong>Treinar</strong> só com o treino.</li>
+<li><strong>Prever</strong> no teste.</li>
+<li><strong>Avaliar</strong>, comparando a previsão com a verdade.</li>
+</ol>
+<p>A separação vem primeiro, sempre.</p>
+<p><strong>Vazamento:</strong> acontece quando o teste influencia o treino. Não aparece mensagem de erro, o programa roda normalmente. O sintoma é um resultado <strong>bom demais para ser verdade</strong>. Pergunta-teste: o teste influenciou alguma decisão? Então vazou.</p>
+<p><strong>Três formas de vazar:</strong></p>
+<ol>
+<li><strong>Tratar a base toda antes de separar.</strong> A média e o desvio passam a incluir os dados de teste.</li>
+<li><strong>Escolher a configuração olhando o teste.</strong> O teste deixa de ser um dado nunca visto.</li>
+<li><strong>Usar uma coluna que só existe depois do fato.</strong> O modelo recebe a resposta antes da hora.</li>
+</ol>
+<pre><code class="language-python"># Errado: treinar e testar na mesma base
+modelo.fit(X, y)
+modelo.score(X, y)            # 100%
+
+# Certo: separar antes de treinar
+from sklearn.model_selection import train_test_split
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3)
+modelo.fit(X_tr, y_tr)        # aprende com o treino
+modelo.score(X_te, y_te)      # 75%: desempenho honesto
+</code></pre>
+<div class="prova"><p><strong>Na prova:</strong> acerto medido na própria base de treino não vale. Treino muito melhor que teste → overfitting. Resultado bom demais → suspeite de vazamento e procure uma das três formas acima.</p></div><p class="mut" style="margin:16px 0 4px">Ver também no site:</p><p class="ct-go" style="margin-top:0"><a href="#treino">Treino e avaliação →</a><a href="#c-14">Item 14 · Treino, validação e teste →</a><a href="#c-17">Item 17 · Vazamento →</a><a href="#c-18">Item 18 · Overfitting →</a><button type="button" class="ai-btn" data-ai="av1:4">✦ Perguntar à IA sobre esta parte</button></p></div></article>
+<article class="ct a1" id="a1-5" data-n="5"><div class="ct-h"><input type="checkbox" class="ctk a1k" aria-label="Marcar a parte 5 da AV1 como revisada"><button type="button" class="ct-t" aria-expanded="false" aria-controls="a1b-5"><span class="ct-num">5</span><span class="ct-name">NumPy</span></button></div><div class="ct-b" id="a1b-5" hidden><p><strong>Situação:</strong> uma professora tem as notas 6, 8 e 9 e quer somar 1 ponto em todas de uma vez, sem repetir a conta nota por nota. Com NumPy: <code>notas + 1</code> → <code>[7 9 10]</code>.</p>
+<p><strong>Arrays:</strong> o NumPy guarda números em forma de <strong>escalar</strong> (<code>5</code>), <strong>vetor</strong> (<code>[1 2 3]</code>) ou <strong>matriz</strong> (<code>[[1 2 3], [4 5 6]]</code>).</p>
+<pre><code class="language-python">import numpy as np
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+</code></pre>
+<p><strong>Operações elemento a elemento:</strong> a conta é feita posição por posição, e o resultado continua sendo um array do mesmo tamanho.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a * 2</code></td>
+<td><code>[2 4 6]</code></td>
+</tr>
+<tr>
+<td><code>a + b</code></td>
+<td><code>[5 7 9]</code></td>
+</tr>
+<tr>
+<td><code>a * b</code></td>
+<td><code>[4 10 18]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Funções que resumem o array</strong> devolvem um único número. Com <code>x = np.array([1, 2, 3, 4, 5])</code>:</p>
+<ul>
+<li><code>np.mean(x)</code> → <code>3.0</code> (média)</li>
+<li><code>np.std(x)</code> → <code>1.41</code> (desvio padrão populacional: √2)</li>
+</ul>
+<p>A soma de arrays devolve um array; a média devolve um número.</p>
+<p><strong>Lista do Python × array do NumPy:</strong> o mesmo <code>+</code> faz coisas diferentes.</p>
+<ul>
+<li>Lista: <code>[1, 2] + [3, 4]</code> → <code>[1, 2, 3, 4]</code> (junta uma lista no final da outra).</li>
+<li>Array: <code>np.array([1, 2]) + np.array([3, 4])</code> → <code>[4 6]</code> (soma posição por posição).</li>
+</ul>
+<p>O resultado depende do <strong>tipo</strong> dos dados.</p>
+<div class="prova"><p><strong>Na prova:</strong> faça a conta posição por posição. Veja se a variável é lista ou array antes de responder o que o <code>+</code> ou o <code>*</code> fazem. <code>mean</code> e <code>std</code> resumem o array inteiro num único número.</p></div><p class="mut" style="margin:16px 0 4px">Ver também no site:</p><p class="ct-go" style="margin-top:0"><a href="#lab">Laboratório Python →</a><a href="#c-8">Item 8 · NumPy e Pandas →</a><button type="button" class="ai-btn" data-ai="av1:5">✦ Perguntar à IA sobre esta parte</button></p></div></article>
+<article class="ct a1" id="a1-6" data-n="6"><div class="ct-h"><input type="checkbox" class="ctk a1k" aria-label="Marcar a parte 6 da AV1 como revisada"><button type="button" class="ct-t" aria-expanded="false" aria-controls="a1b-6"><span class="ct-num">6</span><span class="ct-name">Análise exploratória (EDA)</span></button></div><div class="ct-b" id="a1b-6" hidden><p><strong>Antes do modelo, os dados.</strong> Machine Learning não começa em <code>model.fit()</code>. O caminho é: problema → dataset → <strong>EDA</strong> → preparação → hipótese → modelo → avaliação. EDA é investigar os dados antes de escolher o modelo.</p>
+<p><strong>O que a EDA pergunta:</strong></p>
+<ol>
+<li>O que cada linha representa?</li>
+<li>Há valores ausentes ou duplicados?</li>
+<li>Há valores impossíveis ou extremos?</li>
+<li>Como as variáveis se distribuem?</li>
+<li>Há relações aparentes entre elas?</li>
+<li>O dataset representa o problema real?</li>
+</ol>
+<p><strong>Dados ausentes: quanto falta e por quê.</strong> Uma coluna <em>segundo_carro</em> com 72% de ausentes deve ser apagada? Talvez não: pode ser que 72% das pessoas simplesmente não tenham segundo carro. Nesse caso, a ausência <strong>carrega informação</strong>.</p>
+<ul>
+<li>Data de demissão vazia: o funcionário ainda está empregado. A ausência é informação.</li>
+<li>2% sem renda em 100.000 clientes: apagar essas linhas custa pouco.</li>
+<li>40% sem um exame em 100.000 pacientes: apagar é perder 40.000 pessoas.</li>
+</ul>
+<p><strong>Três caminhos para os ausentes:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Caminho</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apagar a linha</strong></td>
+<td>Falta pouco, a base é grande e a perda não muda o resultado</td>
+</tr>
+<tr>
+<td><strong>Média ou mediana</strong></td>
+<td>Número faltando ao acaso: média se a distribuição é simétrica, mediana se há valores extremos</td>
+</tr>
+<tr>
+<td><strong>Um valor específico</strong></td>
+<td>A ausência tem significado: 0 = não comprou; "Desconhecido" vira uma categoria</td>
+</tr>
+</tbody>
+</table></div>
+<p>Roteiro: investigue → entenda → decida → valide.</p>
+<p><strong>Outlier: erro ou informação?</strong> É um valor muito distante dos demais (ex.: 285,0 no meio de vários 12,x). Pode ser erro de digitação ou falha de sensor, mas também pode ser um evento raro e real, ou exatamente o fenômeno que se quer detectar. Antes de remover, pergunte:</p>
+<ol>
+<li><strong>É possível?</strong> Idade de 250 anos é erro; uma compra de R$ 50 mil é rara, mas possível.</li>
+<li><strong>De onde veio?</strong> 180 pode ser centímetros numa coluna em metros.</li>
+<li><strong>Como se distribui?</strong> Olhe histograma, boxplot, mediana e quartis.</li>
+<li><strong>Combina com o resto?</strong> Um salário alto de diretor faz sentido.</li>
+<li><strong>Qual é o problema?</strong> Em fraude e falhas, o outlier é justamente o que se procura.</li>
+</ol>
+<p><strong>Média ou mediana?</strong> Salários 2.000 · 2.200 · 2.300 · 2.400 · 2.500 · 25.000: a média é <strong>6.066,67</strong>, puxada pelo salário de 25.000; a mediana é <strong>2.350</strong>, o valor do meio. Com valores extremos, a mediana descreve melhor o valor típico.</p>
+<p><strong>Forma da distribuição:</strong></p>
+<ul>
+<li><strong>Simétrica:</strong> valores concentrados no centro. A média representa bem.</li>
+<li><strong>Assimétrica à direita:</strong> cauda longa com alguns valores muito altos.</li>
+<li><strong>Assimétrica à esquerda:</strong> cauda longa com alguns valores muito baixos.</li>
+<li><strong>Bimodal:</strong> dois grupos de valores.</li>
+</ul>
+<p>Simétrica → média. Assimétrica ou com extremos → prefira a mediana.</p>
+<p><strong>Correlação não é causalidade.</strong> Vendas de sorvete e ataques de tubarão sobem juntos no verão. Os dados mostram que as duas variáveis sobem e descem juntas; não dá para concluir que o sorvete causa os ataques. Associação estatística não prova causa e efeito.</p>
+<p><strong>A escala importa.</strong> A idade varia em dezenas; a renda, em milhares. Em métodos que comparam casos pela distância (como o KNN), uma diferença de 4.000 reais esmaga uma diferença de 10 anos. Quem tem a maior escala decide tudo, e não quem é mais relevante. Por isso se padroniza antes.</p>
+<div class="prova"><p><strong>Na prova:</strong> antes de apagar ausentes ou outliers, pergunte <strong>quanto</strong>, <strong>por quê</strong> e se é <strong>informação ou erro</strong>. Com extremos, use a mediana. Correlação não prova causa. Escalas diferentes distorcem métodos de distância.</p></div><p class="mut" style="margin:16px 0 4px">Ver também no site:</p><p class="ct-go" style="margin-top:0"><a href="#dados">Dados e EDA →</a><a href="#c-7">Item 7 · EDA →</a><a href="#c-10">Item 10 · Ausentes →</a><a href="#c-11">Item 11 · Outliers →</a><a href="#c-12">Item 12 · Correlação →</a><a href="#c-13">Item 13 · Padronização →</a><button type="button" class="ai-btn" data-ai="av1:6">✦ Perguntar à IA sobre esta parte</button></p></div></article>
+<div id="a1-lista"><div class="sh"><h2>Lista de estudos · 20 questões da AV1</h2></div><p>Responda sem olhar o resumo. Cada resposta mostra a explicação, e a etiqueta acima da questão leva à parte que ela cobra. Suas respostas ficam salvas.</p><div class="row" style="align-items:center"><p class="big" id="a1-s" aria-live="polite" style="margin:0 12px 0 0">0 / 20</p><button class="btn" type="button" id="a1-r">Recomeçar lista</button></div><div class="a1-flt" role="group" aria-label="Filtrar questões"><button class="btn" type="button" data-f="all" aria-pressed="true">Todas</button><button class="btn" type="button" data-f="todo" aria-pressed="false">Não respondidas</button><button class="btn" type="button" data-f="bad" aria-pressed="false">Só as que errei</button></div><p id="a1-empty" class="mut" hidden>Nenhuma questão neste filtro.</p><ol class="qz a1q" id="a1q"></ol></div>
+<p class="mut" style="margin-top:28px">Resumo feito a partir dos slides de revisão da 1ª avaliação. As questões foram escritas no mesmo estilo, mas não são as do professor.</p>
+</div></section>
+</div>
+
+<style>
 .foot{background:#141517;color:#c9cdd2;color-scheme:dark}.foot-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}.foot b{color:#fff;font-size:19px}.foot p{color:#8e949c;font-size:15px}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-content:start}.foot nav a{color:#eceef0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:500}.foot nav a:hover{color:#ff4f00}
 @media(max-width:760px){.foot-in{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);z-index:14;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15);cursor:pointer}
 </style>
 <footer class="foot band"><div class="wrap foot-in"><div><b>Revisão de Machine Learning</b><p>Material de estudo para a 2ª avaliação: 34 conteúdos, simuladores, Python rodando no navegador e quiz. Exemplos e dataset são fictícios; confira sempre a notação usada pelo seu professor.</p></div>
-<nav aria-label="Rodapé"><a href="#revisao">Revisão interativa</a><a href="#conteudos">Conteúdos um a um</a><a href="#metricas">Métricas</a><a href="#lab">Laboratório Python</a><a href="#quiz">Quiz final</a><button type="button" class="fxb foot-fx" aria-pressed="true">⚡ Efeitos ligados</button></nav></div></footer>
+<nav aria-label="Rodapé"><a href="#revisao">Revisão interativa</a><a href="#conteudos">Conteúdos um a um</a><a href="#av1">AV1</a><a href="#metricas">Métricas</a><a href="#lab">Laboratório Python</a><a href="#quiz">Quiz final</a><button type="button" class="fxb foot-fx" aria-pressed="true">⚡ Efeitos ligados</button></nav></div></footer>
 <button class="totop" type="button" id="totop" hidden>↑ Topo</button>
 
 <div class="lg-back" id="login" hidden><div class="gate-brand"><p class="gate-kicker">Machine Learning · 2ª chamada</p><h1>Revisão de Machine Learning</h1><p>34 conteúdos, simuladores, calculadoras de métricas, Python no navegador, quiz e um tutor com IA. Tudo o que você fizer fica salvo na sua conta.</p><p class="gate-note">Área restrita. Peça seu usuário e senha a quem mantém o site.</p></div><form class="lg-box" id="login-form" role="dialog" aria-modal="true" aria-labelledby="login-t" novalidate>
@@ -2778,9 +3102,30 @@ on('ct-q','input',ctFilter);on('ct-hide','change',ctFilter);
 on('ct-open','click',()=>CTS.forEach(a=>{if(!a.hidden)ctOpen(a,true)}));on('ct-close','click',()=>CTS.forEach(a=>ctOpen(a,false)));
 on('ct-clear','click',()=>{$('#ct-q').value='';ctFilter();$('#ct-q').focus()});
 ctCount();
-function route(){const h=decodeURIComponent(location.hash.slice(1)),ct=h==='conteudos'||/^c-\d+$/.test(h);
-$('#tab-ct').hidden=!ct;$('#tab-rev').hidden=ct;$('#tb-ct').setAttribute('aria-selected',String(ct));$('#tb-rev').setAttribute('aria-selected',String(!ct));
-const el=h?document.getElementById(h):null;if(el){if(el.classList.contains('ct')){el.hidden=false;ctOpen(el,true)}requestAnimationFrame(()=>{(h==='revisao'||h==='conteudos'?document.querySelector('.tabbar'):el).scrollIntoView()})}}
+/* aba AV1 */
+const A1Q=[[1, "Uma escola tem o histórico de ex-alunos com as colunas frequência, nota da AV1, idade, curso e <b>abandonou?</b> (sim/não). Ela quer prever se um aluno novo vai abandonar. Qual é o rótulo?", ["abandonou?", "curso", "nota da AV1", "frequência"], 0, "O rótulo é o que se quer prever. Todas as outras colunas medidas são atributos."], [1, "Na tabela do banco, a linha \"28 · 3.200 · 2 anos · Não\" é:", ["Um atributo", "Um valor", "O rótulo", "Uma instância"], 3, "Uma linha é uma instância, ou seja, um caso concreto (aqui, um cliente). Atributo é coluna e valor é uma única célula."], [1, "A escola quer prever, <b>antes da AV1</b>, quem vai abandonar o curso. Qual coluna <b>não</b> pode entrar como atributo?", ["Faltas nas 4 primeiras semanas", "Nota final da disciplina", "Idade", "Curso"], 1, "A nota final só existe depois do semestre. No momento da previsão ela ainda não existe, e usá-la seria entregar a resposta antes da hora (vazamento)."], [2, "Um hospital tem 10 mil radiografias, cada uma anotada por um radiologista como \"grave\" ou \"não grave\", e quer classificar radiografias novas. Qual é o paradigma?", ["Nenhum, falta dado", "Por reforço", "Supervisionado", "Não supervisionado"], 2, "Existe base e existe a coluna de resposta (a anotação do radiologista). Logo, é supervisionado."], [2, "Um programa aprende a jogar damas jogando milhares de partidas, ganhando e perdendo até melhorar. Qual é o paradigma?", ["Por reforço", "Agrupamento", "Não supervisionado", "Supervisionado"], 0, "Não há base com respostas: o programa age, recebe recompensa (vitória) ou penalidade (derrota) e ajusta."], [2, "Uma fábrica quer encontrar máquinas com comportamento fora do padrão, mas <b>não tem histórico de falhas</b>. Qual é o paradigma?", ["Por reforço", "Não supervisionado", "Supervisionado", "Regressão"], 1, "Há base (as leituras das máquinas), mas não há coluna dizendo quais falharam. Procurar o que foge do padrão sem rótulo é detecção de anomalia, não supervisionado."], [2, "Um colega diz: \"o robô tem o objetivo de andar sem cair, então é aprendizado supervisionado\". Ele está certo?", ["Sim, todo objetivo é um rótulo", "Sim, porque cair é um erro", "Não: ninguém registrou o movimento certo para cada caso, ele aprende caindo (reforço)", "Não: é não supervisionado"], 2, "Objetivo não é rótulo. A pergunta é sobre o dado: não existe base com a resposta certa para cada situação, então é por reforço."], [3, "Um supermercado quer descobrir que quem compra pão costuma comprar leite. Qual tarefa é essa?", ["Classificação", "Associação", "Agrupamento", "Redução de dimensão"], 1, "Associação descobre o que vem junto (colunas que aparecem juntas). Agrupamento juntaria clientes parecidos (linhas)."], [3, "Após rodar KMeans(n_clusters=4) nos clientes, o resultado mostra os grupos 0, 1, 2 e 3. Quem dá nomes como \"clientes premium\" a esses grupos?", ["O próprio KMeans", "A silhueta", "O rótulo do dataset", "Uma pessoa, analisando os grupos"], 3, "O algoritmo devolve só números (e exatamente o número de grupos que você escolheu). Dar nome e sentido aos grupos é trabalho humano."], [3, "Como avaliar um agrupamento feito numa base sem rótulo?", ["Pela matriz de confusão", "Pela acurácia", "Pela silhueta, que mede a separação dos grupos, mas não se eles são úteis", "Não existe nenhuma forma"], 2, "Sem resposta para comparar, acurácia e matriz de confusão não se aplicam. A silhueta ajuda, com limite. A utilidade depende do uso: a avaliação é julgamento, e não cálculo."], [3, "Um banco quer achar transações suspeitas. Ele <b>tem</b> uma coluna marcando quais transações antigas foram fraude. O problema é:", ["Por reforço", "Detecção de anomalia", "Supervisionado", "Associação"], 2, "Com a coluna de fraude no histórico, existe rótulo: é supervisionado. Sem essa coluna, seria detecção de anomalia."], [4, "Um estagiário treinou um modelo com 40 alunos e mediu o acerto nesses mesmos 40 alunos: 100%. O que concluir?", ["A base é pequena, então o acerto real é maior", "O modelo está pronto para uso", "O número não mede nada sobre casos novos: falta avaliar num teste nunca visto", "O modelo tem subajuste"], 2, "Avaliar na mesma base do treino não é honesto. O desempenho real só aparece num conjunto de teste que o modelo nunca viu."], [4, "Qual é a ordem certa?", ["Separar → treinar com tudo → prever no teste → avaliar", "Separar → treinar com o treino → prever no teste → avaliar", "Treinar → separar → prever → avaliar", "Treinar → prever → separar → avaliar"], 1, "A separação vem primeiro, sempre. O treino usa só a parte de treino, e o teste fica intocado até a avaliação."], [4, "O analista calculou a média e o desvio padrão da base <b>inteira</b>, padronizou os dados e só depois dividiu em treino e teste. O que aconteceu?", ["Nada, é o procedimento correto", "Subajuste", "Overfitting", "Vazamento: o teste influenciou o treino"], 3, "A média e o desvio passaram a incluir os dados de teste. É a primeira das três formas de vazar: tratar a base toda antes de separar."], [4, "Um modelo tem 100% de acerto no treino e 75% no teste. Isso indica:", ["Que o teste está errado", "Um modelo perfeito", "Subajuste", "Overfitting: decorou o treino"], 3, "Decorar não é aprender. Como o aluno que tira 10 na lista e 4 na prova: 100% no treino é motivo de suspeita."], [5, "Com <code>a = np.array([1, 2, 3])</code> e <code>b = np.array([4, 5, 6])</code>, quanto é <code>a * b</code>?", ["[1 2 3 4 5 6]", "[5 7 9]", "[4 10 18]", "32"], 2, "Operação elemento a elemento: 1×4, 2×5, 3×6. O resultado é um array do mesmo tamanho. (32 seria o produto escalar.)"], [5, "Qual é o resultado de <code>[1, 2] + [3, 4]</code>, com <b>listas</b> do Python?", ["[4, 6]", "[1, 2, 3, 4]", "10", "Dá erro"], 1, "Com listas, o + junta uma lista no final da outra. Só com arrays do NumPy o + soma posição por posição e daria [4 6]."], [6, "No verão, as vendas de sorvete e os ataques de tubarão aumentam juntos. O que se pode concluir?", ["O sorvete causa os ataques", "Os ataques aumentam a venda de sorvete", "Só que as duas variáveis variam juntas: isso não prova causa e efeito", "Que a correlação está errada"], 2, "Correlação não é causalidade. O calor do verão aumenta as duas coisas ao mesmo tempo."], [6, "Salários: 2.000 · 2.200 · 2.300 · 2.400 · 2.500 · 25.000. Qual medida descreve melhor o salário típico?", ["A mediana, 2.350", "A média sem arredondar", "O máximo, 25.000", "A média, 6.066,67"], 0, "A média é puxada pelo salário de 25.000. Com valores extremos, a mediana (o valor do meio) descreve melhor o típico."], [6, "A coluna <b>segundo_carro</b> tem 72% de valores ausentes. Qual é a melhor atitude?", ["Apagar todas as linhas com ausentes", "Investigar: a ausência pode significar \"não tem segundo carro\" e virar informação", "Apagar a coluna, porque falta muito", "Preencher com a média"], 1, "Antes de decidir, pergunte quanto falta, por que falta e se é informação ou erro. Aqui a ausência provavelmente carrega significado (ex.: 0 ou \"não tem\")."]];const A1T={"1": "Dataset: instância, atributo, rótulo e valor", "2": "Paradigmas de aprendizado", "3": "Aprendizado não supervisionado", "4": "Treino e teste e vazamento", "5": "NumPy", "6": "Análise exploratória (EDA)"};
+let a1Done={},a1Ans={};try{a1Done=JSON.parse(localStorage.getItem('mlrev-av1')||'{}')||{}}catch(e){}try{a1Ans=JSON.parse(localStorage.getItem('mlrev-av1q')||'{}')||{}}catch(e){}
+const A1S=$$('#tab-av1 .ct');let a1F='all';
+A1S.forEach(a=>{a.querySelectorAll('pre code.language-python').forEach(c=>{c.classList.add('hl');c.innerHTML=hl(c.textContent).replace(/\n$/,'')});const k=a.querySelector('.a1k');k.checked=!!a1Done[a.dataset.n];a.classList.toggle('on',k.checked);
+k.addEventListener('change',()=>{a1Done[a.dataset.n]=k.checked;a.classList.toggle('on',k.checked);try{localStorage.setItem('mlrev-av1',JSON.stringify(a1Done))}catch(e){}a1Count()});
+a.querySelector('.ct-t').addEventListener('click',()=>{ctOpen(a,a.querySelector('.ct-b').hidden)})});
+function a1Count(){const n=A1S.filter(a=>a1Done[a.dataset.n]).length,ok=A1Q.filter((q,i)=>a1Ans[i]===q[3]).length,done=Object.keys(a1Ans).length;
+$('#a1-n').textContent=n;$('#a1-qs').textContent=ok;$('#a1-bar').style.width=((n/6)*50+(ok/A1Q.length)*50)+'%';$('#a1-pill').textContent=ok+'/'+A1Q.length;
+$$('#av1 .a1-road li[data-n]').forEach(l=>l.classList.toggle('on',!!a1Done[l.dataset.n]));
+$('#a1-s').textContent=`${ok} / ${A1Q.length}`+(done===A1Q.length?(ok>=16?' · pronto para a AV1':' · revise as que errou'):'')}
+function a1Filter(){let shown=0;$$('#a1q>li').forEach(li=>{const i=li.dataset.i,a=a1Ans[i],v=a1F==='all'||(a1F==='todo'&&a===undefined)||(a1F==='bad'&&a!==undefined&&a!==A1Q[i][3]);li.hidden=!v;if(v)shown++});$('#a1-empty').hidden=shown>0;$$('.a1-flt [data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===a1F)))}
+function a1Show(i,k){const q=A1Q[i];$$(`#a1q .opt[data-i="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.k===q[3])x.classList.add('ok');if(+x.dataset.k===k&&k!==q[3])x.classList.add('no')});
+$('#a1f'+i).innerHTML=(k===q[3]?'<span class="good">Certo.</span> ':'<span class="badc">Resposta: '+q[2][q[3]]+'.</span> ')+q[4]}
+function a1Render(){$('#a1q').innerHTML=A1Q.map((q,i)=>`<li data-i="${i}"><a class="tag" href="#a1-${q[0]}">Parte ${q[0]} · ${esc(A1T[q[0]])}</a><p class="qt">${q[1]}</p><div class="opts">${q[2].map((o,k)=>`<button type="button" class="opt" data-i="${i}" data-k="${k}">${o}</button>`).join('')}</div><p class="fbk" id="a1f${i}"></p></li>`).join('');
+Object.entries(a1Ans).forEach(([i,k])=>{if(A1Q[i])a1Show(+i,k)});a1Count();a1Filter()}
+$('#a1q').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i,k=+b.dataset.k;a1Ans[i]=k;try{localStorage.setItem('mlrev-av1q',JSON.stringify(a1Ans))}catch(e2){}a1Show(i,k);a1Count();if(k===A1Q[i][3]&&typeof fxOn!=='undefined'&&fxOn&&typeof burstEl==='function')burstEl(b,16)});
+$$('.a1-flt [data-f]').forEach(b=>b.addEventListener('click',()=>{a1F=b.dataset.f;a1Filter()}));
+on('a1-r','click',()=>{a1Ans={};try{localStorage.removeItem('mlrev-av1q')}catch(e){}a1F='all';a1Render()});
+on('a1-open','click',()=>A1S.forEach(a=>ctOpen(a,true)));on('a1-close','click',()=>A1S.forEach(a=>ctOpen(a,false)));
+a1Render();
+function route(){const h=decodeURIComponent(location.hash.slice(1)),ct=h==='conteudos'||/^c-\d+$/.test(h),av=h==='av1'||/^a1-/.test(h);
+$('#tab-ct').hidden=!ct;$('#tab-av1').hidden=!av;$('#tab-rev').hidden=ct||av;$('#tb-ct').setAttribute('aria-selected',String(ct));$('#tb-av1').setAttribute('aria-selected',String(av));$('#tb-rev').setAttribute('aria-selected',String(!ct&&!av));
+const el=h?document.getElementById(h):null;if(el){if(el.classList.contains('ct')){el.hidden=false;ctOpen(el,true)}requestAnimationFrame(()=>{(h==='revisao'||h==='conteudos'||h==='av1'?document.querySelector('.tabbar'):el).scrollIntoView()})}}
 window.addEventListener('hashchange',route);route();
 
 /* menu: tema atual e botão topo */
@@ -2896,14 +3241,18 @@ const aiModelGet=()=>{try{return localStorage.getItem('mlrev-gmodel')||'gemini-f
 const inClaude=!!(window.claude&&typeof window.claude.use==='function');
 const AI_PROXY=String(window.ML_AI_PROXY||'').trim();
 function ctText(n){const b=document.getElementById('cb-'+n);if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('.ct-go').forEach(x=>x.remove());return(document.getElementById('c-'+n).querySelector('.ct-name').textContent+'\n'+c.innerText||c.textContent).trim()}
+function a1Title(n){const a=document.getElementById('a1-'+n);return a?a.querySelector('.ct-name').textContent:''}
+function a1Text(n){const b=document.getElementById('a1b-'+n);if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('.ct-go,.mut').forEach(x=>x.remove());return(a1Title(n)+'\n'+(c.innerText||c.textContent)).trim()}
 function ctTitle(n){const a=document.getElementById('c-'+n);return a?a.querySelector('.ct-name').textContent:''}
 function aiMakeCtx(key){if(key==='geral'){const t=[...Array(34)].map((_,i)=>(i+1)+'. '+ctTitle(i+1)).join('\n');return{key,label:'Geral (todo o conteúdo)',text:'Lista dos 34 conteúdos da prova:\n'+t,kind:'geral'}}
 let m;if((m=key.match(/^sec:(\w+)$/))&&AI_SEC[m[1]]){const[l,a,b]=AI_SEC[m[1]];let t='';for(let i=a;i<=b;i++)t+=ctText(i)+'\n\n';return{key,label:l,text:t.slice(0,6000),kind:'def'}}
+if(key==='av1:geral'){let x='';for(let i=1;i<=6;i++)x+=a1Text(i)+'\n\n';return{key,label:'AV1 · toda a revisão',text:'Conteúdo da revisão da 1ª avaliação (AV1), feita a partir dos slides do professor:\n\n'+x.slice(0,9000),kind:'def'}}
+if((m=key.match(/^av1:([1-6])$/)))return{key,label:'AV1 · '+m[1]+' · '+a1Title(+m[1]),text:'Parte da revisão da 1ª avaliação (AV1), feita a partir dos slides do professor:\n\n'+a1Text(+m[1]).slice(0,6000),kind:'def'};
 if((m=key.match(/^c:(\d+)$/)))return{key,label:m[1]+' · '+ctTitle(+m[1]),text:ctText(+m[1]).slice(0,6000),kind:'def'};
 if((m=key.match(/^cell:(\w+)$/))){const c=cells.find(x=>x.id===m[1]);const out=c&&!c.out.hidden?c.out.innerText.slice(0,3000):'(a célula ainda não foi executada)';return{key,label:'Código da célula “'+m[1]+'”',text:'Código Python da célula (o aluno pode ter editado):\n```python\n'+(c?c.ta.value:'')+'\n```\n\nÚltima saída da célula:\n```\n'+out+'\n```\n\nObservação: o site cria um arquivo alunos.csv fictício com as colunas horas_estudo, faltas, idade, turma, nota_av1, nota_final e aprovado.',kind:'cell'}}
 return aiMakeCtx('geral')}
 function aiFillTopics(){const s=$('#ai-topic');let h='<option value="geral">Geral (todo o conteúdo)</option><optgroup label="Temas">'+Object.entries(AI_SEC).map(([k,[l]])=>`<option value="sec:${k}">${esc(l)}</option>`).join('')+'</optgroup><optgroup label="Conteúdos um a um">';
-for(let i=1;i<=34;i++)h+=`<option value="c:${i}">${i} · ${esc(ctTitle(i))}</option>`;h+='</optgroup>';s.innerHTML=h}
+for(let i=1;i<=34;i++)h+=`<option value="c:${i}">${i} · ${esc(ctTitle(i))}</option>`;h+='</optgroup><optgroup label="AV1 · 1ª avaliação"><option value="av1:geral">AV1 · toda a revisão</option>';for(let i=1;i<=6;i++)h+=`<option value="av1:${i}">AV1 · ${i} · ${esc(a1Title(i))}</option>`;h+='</optgroup>';s.innerHTML=h}
 function aiStatus(){const st=$('#ai-st'),setup=$('#ai-setup'),send=$('#ai-send');let ready=false;
 if(aiProv==='claude'){st.innerHTML='Respondendo com <b>Claude</b>, pela sua conta do Claude.';setup.hidden=true;ready=true}
 else if(inClaude){st.textContent=aiProv==='none'?'A IA não está disponível nesta visualização. Abra o site pelo GitHub Pages ou pelo arquivo para usar o Gemini.':'Conectando ao Claude…';setup.hidden=true}
